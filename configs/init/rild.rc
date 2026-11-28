@@ -7,6 +7,7 @@ service vendor.ril-daemon /vendor/bin/hw/rild -c 1 -l ${vendor.rild.libpath}
     user radio
     group radio cache inet misc audio sdcard_r sdcard_rw log vpn system readproc wakelock
     capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
+    onrestart restart cpboot-daemon
 
 # Radio daemon for SIM 2
 service vendor.ril-daemon1 /vendor/bin/hw/rild -c 2 -l ${vendor.rild.libpath2}
@@ -16,7 +17,7 @@ service vendor.ril-daemon1 /vendor/bin/hw/rild -c 2 -l ${vendor.rild.libpath2}
     user radio
     group radio cache inet misc audio sdcard_r sdcard_rw log vpn system readproc wakelock
     capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
-	disabled
+    onrestart restart cpboot-daemon
 
 on property:persist.sys.cpboot=disable
     stop vendor.ril-daemon
@@ -28,6 +29,6 @@ on property:ro.radio.noril=1
     stop vendor.ril-daemon1
     stop cpboot-daemon
 
-# start multiple rilds based on multisim property
-on property:ro.multisim.simslotcount=2
-    enable vendor.ril-daemon1
+# stop the second rild on single-SIM variants
+on property:ro.multisim.simslotcount=1
+    stop vendor.ril-daemon1

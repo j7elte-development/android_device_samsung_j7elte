@@ -91,6 +91,7 @@ PRODUCT_COPY_FILES += \
 
 # Ramdisk
 PRODUCT_PACKAGES += \
+    init.baseband.rc \
     init.target.rc
 
 # Vendor security patch level
