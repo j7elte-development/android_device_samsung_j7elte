@@ -47,6 +47,12 @@ BOARD_MODEM_TYPE := tss310
 BOARD_PROVIDES_LIBRIL := true
 BOARD_NEEDS_ROAMING_PROTOCOL_FIELD := true
 
+# Samsung RIL headers
+TARGET_SPECIFIC_HEADER_PATH += device/samsung/j7elte/ril/include
+
+# The custom rild.rc replaces the one installed by the rild module
+BUILD_BROKEN_DUP_RULES := true
+
 # Manifest
 DEVICE_MANIFEST_FILE := $(LOCAL_PATH)/manifest.xml
 
@@ -54,7 +60,12 @@ DEVICE_MANIFEST_FILE := $(LOCAL_PATH)/manifest.xml
 TARGET_LD_SHIM_LIBS += \
     /system/lib/libcamera_client.so|/vendor/lib/libcamera_client_shim.so \
     /system/lib/libstagefright.so|/system/lib/libstagefright_shim.so \
-    /system/lib/libexynoscamera.so|/vendor/lib/libexynoscamera_shim.so
+    /system/lib/libexynoscamera.so|/vendor/lib/libexynoscamera_shim.so \
+    /system/lib/libsec-ril.so|/vendor/lib/libcutils_shim.so \
+    /system/lib/libsec-ril-dsds.so|/vendor/lib/libcutils_shim.so
+
+# SELinux
+BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/j7elte/sepolicy
 
 # Legacy BLOB Support
 TARGET_PROCESS_SDK_VERSION_OVERRIDE += \
