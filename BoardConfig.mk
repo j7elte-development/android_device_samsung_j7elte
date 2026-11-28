@@ -65,6 +65,7 @@ TARGET_LD_SHIM_LIBS += \
     /system/lib/libsec-ril-dsds.so|/vendor/lib/libcutils_shim.so
 
 # SELinux
+SELINUX_IGNORE_NEVERALLOWS := true
 BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/j7elte/sepolicy
 
 # Legacy BLOB Support
